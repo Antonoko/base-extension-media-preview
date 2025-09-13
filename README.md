@@ -1,84 +1,42 @@
-# 开始
-- 点击绿色run按钮
-- 编辑 [index.ts](#src/index.ts) 并观看实时更新！
+### Base Extension · 媒体预览
 
-# 了解更多
+一个用于在飞书 Base 边栏中预览附件（图片/音频/视频）的轻量插件。选中附件字段的单元格后，自动拉取可预览文件并内嵌播放，支持一键下载全部。
 
-您可以在[多维表格扩展脚本开发指南](https://feishu.feishu.cn/docx/U3wodO5eqome3uxFAC3cl0qanIe)中了解更多信息 ）。
+### 功能
+- **多媒体预览**: 图片、音频、视频开箱即用
+- **格式支持**: mp3、ogg、wav、m4a、aac、flac、mp4、webm、mov、mkv、jpg、jpeg、png、gif、webp、bmp、svg
+- **自动识别**: 基于 MIME/后缀推断类型
+- **信息展示**: 显示文件大小；音视频显示时长
+- **下载能力**: 单文件下载与“下载全部”（浏览器可能首次要求允许多文件下载/弹窗）
 
-## 安装包
-在 Shell 窗格中安装npm包或在 Packages 窗格中搜索并添加。
+### 快速开始
+1. 安装依赖
+   ```bash
+   npm i
+   ```
+2. 本地开发（Vite）
+   ```bash
+   npm run dev
+   ```
+3. 构建与本地预览
+   ```bash
+   npm run build
+   npm run preview
+   ```
 
-## 国际化
-本模板使用[jquery-i18next](https://locize.com/blog/jquery-i18next/)进行国际化。
-- 在js文件中通过$.t()调用，如中文环境下:
-```js
-console.log($.t('content', {num:888})) // '这是中文内容888'
-console.log($.t('title')) // '这是中文标题'
-```
-## 发布
-请先npm run build，连同dist目录一起提交，然后再填写表单：
-[共享表单](https://feishu.feishu.cn/share/base/form/shrcnGFgOOsFGew3SDZHPhzkM0e)
+### 在 Base 中使用
+- 将构建产物部署到任意静态托管（如 GitHub Pages、Vercel、Cloudflare Pages），入口为 `dist/index.html`
+- 在 Base 开放平台为你的插件配置线上入口 URL（指向上述托管地址）
+- 在 Base 表格中选中一个附件字段的单元格，边栏会自动展示可预览媒体及下载按钮
 
-- 在标签中使用:
-通过将属性data-i18n设置为某个语言配置的key，在使用该语言的时候，将使用该key对应的值覆盖标签的内容，从而实现国际化。
-data-i18n-options用于插值，同$.t函数的第二个参数，将替换语言配置中被{{}}包裹的变量。
+### 开发提示
+- **必须在 Base 环境中运行**: 本项目依赖 `@lark-base-open/js-sdk` 的 `bitable` 对象；直接用浏览器打开 `index.html` 无法正常获取数据
+- **国际化（可选）**: 取消注释 `src/index.ts` 中的 `import './locales/i18n'` 即可启用；词条位于 `src/locales/zh.ts` 与 `src/locales/en.ts`
+- **相对路径**: `vite.config.js` 已设置 `base: './'`，便于将 `dist/` 直接作为静态站点根目录托管
 
-```html
-<h1 data-i18n="title">默认标题</h1>
-
-<h2 data-i18n="content" data-i18n-options='{"num":888}'> </h2>
-```
-
-如果要在input等不含子元素的元素中使用，则需要给data-i18n属性值加上 [希望赋值的标签属性] 前缀，
-比如，给input的placeholder属性进行国际化配置：
-
-```html
-<input data-i18n="[placeholder]title"/>
-
-```
-
-
-
-
-
-# Getting Started
-- Hit run
-- Edit [index.ts](#src/index.ts) and watch it live update!
-
-# Learn More
-
-You can learn more in the [Base Extension Development Guide](https://lark-technologies.larksuite.com/docx/HvCbdSzXNowzMmxWgXsuB2Ngs7d)
-
-## Install packages
-
-Install packages in Shell pane or search and add in Packages pane.
-
-
-## globalization
-This template uses [jquery-i18next](https://locize.com/blog/jquery-i18next/) for internationalization.
-- Called through $.t() in the js file, such as in Chinese environment:
-```js
-console.log($.t('content', {num:888})) // '这是中文内容888'
-console.log($.t('title')) // '这是中文标题'
-```
-
-## Publish
-Please npm run build first, submit it together with the dist directory, and then fill in the form:
-[Share form](https://feishu.feishu.cn/share/base/form/shrcnGFgOOsFGew3SDZHPhzkM0e)
-
-- Use in tags:
-By setting the attribute data-i18n to the key configured in a certain language, when using that language, the value corresponding to the key will be used to overwrite the content of the tag, thereby achieving internationalization.
-data-i18n-options are used for interpolation. They are the same as the second parameter of the $.t function and will replace the variables wrapped in {{}} in the language configuration.
-```html
-<h1 data-i18n="title">默认标题</h1>
-
-<h2 data-i18n="content" data-i18n-options='{"num":888}'> </h2>
-```
-
-If you want to use it in an element without child elements such as input, you need to prefix the data-i18n attribute value with [the label attribute you want to assign].
-For example, configure internationalization for the placeholder attribute of input:
-```html
-<input data-i18n="[placeholder]title"/>
-
-```
+### 技术栈
+- **构建**: Vite + TypeScript
+- **UI**: Bootstrap, reset-css
+- **运行时**: jQuery
+- **Base SDK**: `@lark-base-open/js-sdk`
+- **i18n（可选）**: i18next, jquery-i18next, language detector
