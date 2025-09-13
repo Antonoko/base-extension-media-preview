@@ -1,0 +1,19 @@
+@import 'reset-css';
+@import "bootstrap/scss/bootstrap";
+
+.main {
+  font-family: -apple-system,BlinkMacSystemFont,Helvetica Neue,Tahoma,PingFang SC,Microsoft Yahei,Arial,Hiragino Sans GB,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;
+}
+
+#mediaList audio,
+#mediaList video {
+  width: 100%;
+}
+
+#mediaList img {
+  max-width: 100%;
+  height: auto;
+  border-radius: .25rem;
+}
+
+/* 主题自适应由宿主处理，插件避免设定背景色，仅微调文本与间距 */
