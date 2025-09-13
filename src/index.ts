@@ -1,6 +1,8 @@
 import $ from 'jquery';
 import { bitable, FieldType, type IAttachmentField, type IOpenAttachment } from '@lark-base-open/js-sdk';
-import './index.scss';
+import 'reset-css';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import './index.css';
 // import './locales/i18n'; // 开启国际化，详情请看README.md
 
 type AlertKind = 'info' | 'success' | 'warning' | 'danger';
